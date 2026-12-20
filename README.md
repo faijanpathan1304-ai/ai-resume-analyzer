@@ -1,4 +1,4 @@
-# ResumeIQ — AI Resume Analyzer & Job Matcher
+# CVGenius — AI Resume Analyzer & Job Matcher
 
 A Python project that compares a PDF resume with a job description and produces an explainable match report. Built with FastAPI, scikit-learn, PyPDF, HTML, CSS and JavaScript.
 

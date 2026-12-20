@@ -73,7 +73,7 @@ form.addEventListener("submit", async event => {
 document.getElementById("download-btn").addEventListener("click", () => {
   if (!latestReport) return;
   const lines = [
-    "RESUMEIQ — RESUME MATCH REPORT",
+    "CVGenius — RESUME MATCH REPORT",
     "File: " + latestReport.filename,
     "Overall match: " + latestReport.match_score + "%",
     "Skill coverage: " + latestReport.skill_match + "%",
