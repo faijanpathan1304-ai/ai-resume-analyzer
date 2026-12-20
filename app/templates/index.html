@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeIQ — AI Resume Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Resume<span>IQ</span></a>
+    <a class="api-link" href="/docs" target="_blank">API Docs ↗</a>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">SMARTER CAREER MATCHING</div>
+      <h1>Your next opportunity<br><span>starts with a stronger resume.</span></h1>
+      <p>Upload your resume, paste a job description, and get a practical breakdown of your skills match.</p>
+    </section>
+
+    <section class="panel">
+      <form id="analyze-form">
+        <div class="field">
+          <label for="resume">01 — Upload your resume</label>
+          <label class="upload" for="resume">
+            <span class="upload-icon">↑</span>
+            <strong id="file-name">Choose a PDF resume</strong>
+            <small>PDF only · Maximum 5 MB</small>
+          </label>
+          <input id="resume" name="resume" type="file" accept=".pdf,application/pdf" required>
+        </div>
+        <div class="field">
+          <label for="job_description">02 — Paste the job description</label>
+          <textarea id="job_description" name="job_description" rows="9" placeholder="Paste the job role, responsibilities, and required skills here..." required></textarea>
+        </div>
+        <button id="submit-btn" type="submit">Analyze my resume <span>→</span></button>
+        <p class="privacy">Your resume is processed for this request and is not saved by this demo.</p>
+      </form>
+    </section>
+
+    <div id="error" class="error" role="alert" hidden></div>
+    <section id="results" class="results" hidden>
+      <div class="results-heading"><div><div class="eyebrow">YOUR ANALYSIS</div><h2>Resume match report</h2></div><button id="download-btn" class="secondary" type="button">Download report</button></div>
+      <div class="score-card">
+        <div><span class="muted">Overall match score</span><div class="score" id="score">0%</div><p class="muted" id="score-note"></p></div>
+        <div class="score-details"><div><span>Skill coverage</span><strong id="skill-score">0%</strong></div><div class="bar"><i id="skill-bar"></i></div><div><span>Text similarity</span><strong id="text-score">0%</strong></div><div class="bar"><i id="text-bar"></i></div></div>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card"><h3>✓ Matched skills</h3><div id="matched" class="chips"></div></article>
+        <article class="skill-card"><h3>＋ Skills to consider</h3><div id="missing" class="chips"></div></article>
+      </div>
+      <article class="skill-card suggestions"><h3>Suggestions to improve</h3><ul id="suggestions"></ul></article>
+      <p class="disclaimer">This score is an estimate based on keyword coverage and text similarity. It is not a hiring decision or a guarantee of job suitability.</p>
+    </section>
+  </main>
+  <footer>ResumeIQ · Built with Python, FastAPI & NLP</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
